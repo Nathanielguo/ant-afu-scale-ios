@@ -1,4 +1,4 @@
-<p align="center"><img src="Scale/Assets.xcassets/AppIcon.appiconset/Scale_1024.png" width="96" alt="Scale · 蚂蚁阿福体脂秤 app icon"></p>
+<p align="center"><img src="Scale/Assets.xcassets/AppIconGlass.appiconset/Scale_Glass_1024.png" width="96" alt="Scale · 蚂蚁阿福体脂秤 app icon"></p>
 
 <h1 align="center">Scale · 蚂蚁阿福体脂秤</h1>
 
