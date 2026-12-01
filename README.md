@@ -24,12 +24,9 @@ Scale 通过 CoreBluetooth 直接连接兼容沃莱 Scale27 协议的体脂秤�
 
 ```mermaid
 flowchart LR
-    A[兼容体脂秤] --> B[蓝牙读取]
-    B --> C[稳定体重与阻抗]
-    C --> D[本机估算]
-    D --> E[确认测量归属]
-    E --> F[本机记录]
-    F --> G[可选 Apple 健康同步]
+    A[兼容体脂秤] --> B[蓝牙读取与本机估算]
+    B --> C[确认测量归属]
+    C --> D[本机记录与可选健康同步]
 ```
 
 <a id="features"></a>
