@@ -1,24 +1,78 @@
-<div align="center">
+<p align="center"><img src="Scale/Assets.xcassets/AppIcon.appiconset/Scale_1024.png" width="96" alt="Scale · 蚂蚁阿福体脂秤 app icon"></p>
 
-<img src="Scale/Assets.xcassets/AppIcon.appiconset/Scale_1024.png" width="128" alt="Scale App Icon" />
+<h1 align="center">Scale · 蚂蚁阿福体脂秤</h1>
 
-# Scale · 蚂蚁阿福体脂秤
+<p align="center"><strong>从体重到趋势，留在自己的设备里。</strong></p>
+<p align="center">A native Bluetooth scale companion with optional Apple Health sync.</p>
 
-一个原生 iOS App，通过蓝牙连接蚂蚁阿福体脂秤，读取体重与阻抗，本地估算身体成分，并同步到 Apple「健康」。
+<p align="center">
+  <img src="https://img.shields.io/badge/iOS-16.0%2B-202B3A?style=flat-square" alt="iOS: 16.0+">
+  <img src="https://img.shields.io/badge/UI-SwiftUI-087EA4?style=flat-square" alt="UI: SwiftUI">
+  <img src="https://img.shields.io/badge/IPA-unsigned-A66321?style=flat-square" alt="IPA: unsigned">
+  <img src="https://img.shields.io/badge/license-GPL--3.0-52616B?style=flat-square" alt="license: GPL-3.0">
+</p>
 
-</div>
+<p align="center">
+  <a href="#preview">界面与流程</a> · <a href="#features">功能</a> · <a href="#download">下载安装</a> · <a href="#development">开发</a> · <a href="#privacy">隐私</a> · <a href="https://github.com/Nathanielguo/ant-afu-scale-ios/issues">反馈问题</a>
+</p>
 
-## 简介
+Scale 通过 CoreBluetooth 直接连接兼容沃莱 Scale27 协议的体脂秤，读取体重与阻抗，在本机估算身体成分。确认测量归属后，可把结果写入 Apple「健康」，无需项目自建服务器。
 
-Scale 是用 SwiftUI 写的 iOS 体脂秤 App。手机作为蓝牙中心设备直接与体脂秤通信，无需依赖原厂 App 或云端：
+<a id="preview"></a>
 
-- 打开 App 后在前台自动扫描并连接沃莱系列体脂秤（服务 UUID `FFB0`）；记住已连接的秤，连接失败时按 5–30 秒间隔自动重试，进入后台停止连接。
-- 连接后向秤下发用户资料（身高 / 年龄 / 性别），触发它做阻抗测量。
-- 解析秤的 "Scale27" 蓝牙协议（体重包 / 阻抗包），实时显示体重、稳定后锁定读数。
-- 基于阻抗 + 用户资料，本地用 BIA 公式估算体脂率、BMI、水分率、肌肉率、基础代谢、去脂体重。
-- 测量、身体资料和最近一次结果在本机处理和保留；App 不连接项目自建服务器或第三方数据服务。
-- 首次测量、与本人最近记录相差超过设定范围（默认 ±3 kg）、或本人基线超过 30 天时，先确认归属再保存；共用秤可开启「每次都确认是本人」。
-- 确认本人后，按设置自动把体重、体脂率、BMI、去脂体重写入 Apple「健康」App。失败保留本机待同步队列，打开 App 或手动重试补写；使用固定 HealthKit 同步标识避免重试产生重复记录。关闭健康同步会暂停补写。
+## 从测量到记录
+
+```mermaid
+flowchart LR
+    A[兼容体脂秤] --> B[蓝牙读取]
+    B --> C[稳定体重与阻抗]
+    C --> D[本机估算]
+    D --> E[确认测量归属]
+    E --> F[本机记录]
+    F --> G[可选 Apple 健康同步]
+```
+
+<a id="features"></a>
+
+## 主要功能
+
+| 能力 | 使用体验 |
+| --- | --- |
+| 前台自动连接 | 扫描服务 UUID `FFB0`，记住已连接设备，失败后按策略重试 |
+| 稳定读数 | 解析 Scale27 体重与阻抗包，等待稳定测量结果 |
+| 本机估算 | 根据阻抗、体重和身体资料估算体脂、BMI、水分与去脂体重等指标 |
+| 测量归属确认 | 首次、偏离本人基线或过期基线先确认；共用秤可开启每次确认 |
+| 健康同步 | 可选写入体重、体脂率、BMI、去脂体重；失败记录排队重试并去重 |
+| 原生界面 | SwiftUI、系统字体与材质；iOS 26 使用 Liquid Glass，旧系统保留回退 |
+
+身体成分来自本地 BIA 公式估算，可能与原厂 App 不同，仅供日常趋势参考。体重接近也不能证明测量来自同一个人。
+
+<a id="download"></a>
+
+## 下载与安装
+
+**[下载 IPA](https://github.com/Nathanielguo/ant-afu-scale-ios/releases/download/ipa-20261201-v0.1-build3/Scale-0.1-build3-unsigned.ipa)** · [版本说明与校验文件](https://github.com/Nathanielguo/ant-afu-scale-ios/releases/tag/ipa-20261201-v0.1-build3) · [全部版本](https://github.com/Nathanielguo/ant-afu-scale-ios/releases)
+
+| 版本 | 最低系统 | 分发方式 |
+| --- | --- | --- |
+| 0.1 · Build 3 | iOS / iPadOS 16.0+ | 未签名预发布包 |
+
+1. 从同一 Release 下载 IPA 与 `SHA256SUMS.txt`，在下载目录执行 `shasum -a 256 -c SHA256SUMS.txt` 核对文件。
+2. 使用自己的有效证书和描述文件重新签名，再按签名工具的流程安装。
+3. 保留项目要求的能力；含小组件时，需要同时签名主 App 与扩展。
+
+IPA 无法直接安装。签名能力和有效期取决于自己的 Apple 开发团队；覆盖安装还需要与原应用兼容的签名身份，操作前请保留重要数据。
+
+2026-12-01 的安装包已通过 iPhoneOS Release 构建、包结构与下载 SHA-256 校验；本次未进行真机安装或完整硬件验收。
+
+Release 附带 `signing-entitlements.zip`，供签名时参考；HealthKit、App Groups 等能力还需描述文件支持。
+
+### 兼容设备
+
+需要支持 **Scale27 协议与 `FFB0` 服务**的沃莱系列体脂秤，以及运行 iOS 16+ 的实体 iPhone。不能仅凭品牌名称判断兼容性；蓝牙与 HealthKit 需真机验收。
+
+<details>
+<summary><strong>自动连接、历史记录、测量归属与同步的完整边界</strong></summary>
 
 ### 自动同步的边界
 
@@ -28,35 +82,39 @@ Scale 是用 SwiftUI 写的 iOS 体脂秤 App。手机作为蓝牙中心设备�
 
 > ⚠️ 体脂等身体成分由体脂秤原始阻值经本地公式估算，与原厂 App 的计算公式不完全一致，仅供日常趋势参考，不能用于医疗诊断或治疗决策。
 
-## 构建与安装
+</details>
 
-本仓库发布应用源码、Xcode 工程和必要资源，不提供可直接安装的 IPA，也不是 App Store 分发渠道。请使用自己的 Mac 和 Apple 开发团队构建并签名；不要向第三方提供 Apple Account 密码、证书私钥或设备标识。
+<a id="privacy"></a>
 
-### 环境要求
+## 隐私与数据
 
-- Mac 与 Xcode。
-- iOS 16 或更高版本的 iPhone。
-- 支持沃莱 Scale27 协议、广播服务 UUID FFB0 的体脂秤。
-- 蓝牙测量和 HealthKit 写入需在实体 iPhone 上验收；模拟器仅适合编译和界面开发。
+测量结果和身体资料在本机处理与保存，项目不提供远程数据服务。蓝牙权限用于连接设备，HealthKit 写入是可选项；关闭健康同步会暂停待同步队列。写入 Apple「健康」后的存储和同步受 iOS 与账户设置管理。
 
-### 在 Xcode 中运行
+<a id="development"></a>
 
-1. 克隆仓库并打开 Scale.xcodeproj。
-2. 选择 Scale App target，在 Signing & Capabilities 中开启 Automatically manage signing，并选择自己的 Team。
-3. 若 Bundle Identifier 与已有应用冲突，在该 target 中换成自己控制的反向域名；保留 HealthKit capability。
-4. 将 iPhone 连接到 Mac，在 Xcode 运行目标中选择设备并点击 Run。
-5. 首次运行时允许蓝牙访问；启用健康同步后，按系统提示授权向 Apple「健康」写入数据。
-6. 在资料页填写身高、年龄和性别。唤醒体脂秤并靠近手机后打开 App，按界面提示完成测量和本人确认。
+## 开发与运行
 
-个人开发团队的签名能力、有效期和设备限制由 Apple 与 Xcode 决定。本项目不提供第三方代签、证书或安装包。
+2026-12-01 的 Release 使用 Xcode 26.3 构建，部署目标为 iOS 16。源码包含 iOS 26 API 的可用性判断，建议使用 Xcode 26 或更新版本开发。
 
-### 无签名构建
+```sh
+git clone https://github.com/Nathanielguo/ant-afu-scale-ios.git
+cd ant-afu-scale-ios
+open Scale.xcodeproj
+```
 
-在仓库根目录运行以下命令，可检查 iOS 目标的编译，不会生成可直接安装的已签名 App：
+选择共享 Scheme **Scale App**，为主 App 设置自己的 Team 并保留 HealthKit capability，再在实体 iPhone 上运行。首次使用按需授予蓝牙和健康权限，填写身高、年龄和性别后唤醒体脂秤。
 
-~~~bash
-xcodebuild -project Scale.xcodeproj -scheme "Scale App" -configuration Debug -destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO build
-~~~
+```sh
+xcodebuild build \
+  -project Scale.xcodeproj \
+  -scheme "Scale App" \
+  -configuration Release \
+  -destination 'generic/platform=iOS' \
+  CODE_SIGNING_ALLOWED=NO
+```
+
+<details>
+<summary><strong>项目结构与本地回归检查</strong></summary>
 
 ## 项目结构
 
@@ -75,16 +133,6 @@ xcodebuild -project Scale.xcodeproj -scheme "Scale App" -configuration Debug -de
 | Tests/SyncPolicyTests.swift | 同步策略逻辑的本地回归检查 |
 | LICENSE | GNU General Public License v3.0 |
 
-## 参考项目：ant-afu-welland-scale
-
-本项目的蓝牙协议与估算逻辑参考了 [`ant-afu-welland-scale`](https://github.com/Mzdyl/ant-afu-welland-scale) —— 一个用 Python 写的 macOS 命令行读秤工具。Scale 把它的核心算法移植成了 Swift，具体借鉴的部分：
-
-- **"Scale27" 蓝牙协议解析**：[Scale27.swift](Scale/Scale27.swift) 移植自其 `protocol.py`，包括 20 字节数据包的包头 / 包类型判定、体重编码的取整与刻度换算（`gunit`）、阻抗归一化，以及下发时间 + 用户资料（`encode_time_and_user_info_27`）以触发体脂测量的逻辑。
-- **身体成分估算公式**：[BodyComposition.swift](Scale/BodyComposition.swift) 的 BIA 公式源自其使用的 `ha-miscale2` 算法，用体重、阻抗、身高、年龄、性别估算体脂率、水分、骨量、肌肉率等。
-  
-
-区别在于：`ant-afu-welland-scale` 是 macOS 上跑的 Python CLI，而 Scale 是 iOS 原生 App（靠 CoreBluetooth + SwiftUI），并额外接入了 Apple「健康」。参考项目自身的用法请见其仓库：<https://github.com/Mzdyl/ant-afu-welland-scale>。
-
 ## 同步验证
 
 本地逻辑回归（不连接蓝牙或写入健康）：
@@ -95,6 +143,22 @@ xcrun swiftc -module-cache-path /tmp/afu-swift-test-cache Scale/UserProfile.swif
 ```
 
 真机验收需覆盖：打开 App 后再唤醒秤、蓝牙先关闭再开启、离开范围后返回、连续两次上秤、异常体重确认/忽略、待确认时退出重开、同体重家人的每次确认、健康权限拒绝后补授权重试、同步途中退出后重开并检查四类数据无重复、秤主动发送历史包时的原始时间/归属过滤、相同历史重复发送、较早历史不覆盖最新记录。App 开发版本更新后也应检查原有资料与最近记录保留。
+
+</details>
+
+## 反馈
+
+请在 [Issues](https://github.com/Nathanielguo/ant-afu-scale-ios/issues) 提供秤型号、系统版本、连接阶段及复现步骤。报告健康数据问题时，请遮蔽个人测量记录。2026-12-01 仅完成 Release 打包验证，没有重跑蓝牙、HealthKit 或完整逻辑回归。
+
+## 参考项目：ant-afu-welland-scale
+
+本项目的蓝牙协议与估算逻辑参考了 [`ant-afu-welland-scale`](https://github.com/Mzdyl/ant-afu-welland-scale) —— 一个用 Python 写的 macOS 命令行读秤工具。Scale 把它的核心算法移植成了 Swift，具体借鉴的部分：
+
+- **"Scale27" 蓝牙协议解析**：[Scale27.swift](Scale/Scale27.swift) 移植自其 `protocol.py`，包括 20 字节数据包的包头 / 包类型判定、体重编码的取整与刻度换算（`gunit`）、阻抗归一化，以及下发时间 + 用户资料（`encode_time_and_user_info_27`）以触发体脂测量的逻辑。
+- **身体成分估算公式**：[BodyComposition.swift](Scale/BodyComposition.swift) 的 BIA 公式源自其使用的 `ha-miscale2` 算法，用体重、阻抗、身高、年龄、性别估算体脂率、水分、骨量、肌肉率等。
+  
+
+区别在于：`ant-afu-welland-scale` 是 macOS 上跑的 Python CLI，而 Scale 是 iOS 原生 App（靠 CoreBluetooth + SwiftUI），并额外接入了 Apple「健康」。参考项目自身的用法请见其仓库：<https://github.com/Mzdyl/ant-afu-welland-scale>。
 
 ## 许可证
 
